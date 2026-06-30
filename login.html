@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<link rel="shortcut icon" type="png" href="images/icon/favicon.png">
+	<meta charset="utf-8">
+	<title>Anas English Academy - Student Portal</title>
+	<link rel="stylesheet" type="text/css" href="loginStyle.css">
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+	<script>
+		$(document).ready(function(){
+			$("#login").submit(function(e){
+				alert("Welcome back to your dashboard!");
+			});
+			$("#register").submit(function(e){
+				alert("Registration application submitted successfully!");
+			});
+		});
+
+		function register() {
+			document.getElementById("login").style.left = "-400px";
+			document.getElementById("register").style.left = "50px";
+			document.getElementById("btn").style.left = "110px";
+			document.getElementById("log").style.color = "#000";
+			document.getElementById("reg").style.color = "#fff";
+		}
+
+		function login() {
+			document.getElementById("login").style.left = "50px";
+			document.getElementById("register").style.left = "450px";
+			document.getElementById("btn").style.left = "0px";
+			document.getElementById("log").style.color = "#fff";
+			document.getElementById("reg").style.color = "#000";
+		}
+	</script>
+</head>
+<body>
+	<div class="form-box">
+		<div class="button-box">
+			<div id="btn"></div>
+			<button type="button" class="toggle-btn" id="log" onclick="login()" style="color: #fff;">Sign In</button>
+			<button type="button" class="toggle-btn" id="reg" onclick="register()">Sign Up</button>
+		</div>
+		<div class="social-icons">
+			<img src="images/icon/fb2.png" alt="Facebook">
+			<img src="images/icon/insta2.png" alt="Instagram">
+			<img src="images/icon/tt2.png" alt="X">
+		</div>
+		
+		<!-- Student Login Form -->
+		<form id="login" class="input-group" action="index.html">
+			<div class="inp">
+				<img src="images/icon/user.png" alt="User"><input type="text" class="input-field" placeholder="Student ID or Email" required>
+			</div>
+			<div class="inp">
+				<img src="images/icon/password.png" alt="Lock"><input type="password" class="input-field" placeholder="Access Password" required>
+			</div>
+			<div class="check-box-wrapper">
+				<input type="checkbox" class="check-box">Remember Identity
+			</div>
+			<button type="submit" class="submit-btn">Enter Portal</button>
+		</form>
+
+		<!-- Student Registration Form -->
+		<form id="register" class="input-group">
+			<input type="text" class="input-field shadow-input" placeholder="Your Full Name" required>
+			<input type="email" class="input-field shadow-input" placeholder="Active Email Address" required>
+			<input type="password" class="input-field shadow-input" placeholder="Create Access Password" required>
+			<input type="password" class="input-field shadow-input" placeholder="Confirm Access Password" required>
+			<div class="check-box-wrapper">
+				<input type="checkbox" class="check-box" id="chkAgree" required> Accept Academy Guidelines
+			</div>
+			<button type="submit" id="btnSubmit" class="submit-btn">Create Profile</button>
+		</form>
+
+		<div class="other">
+			<div class="instead">
+				<h3>or connect through</h3>
+			</div>
+			<button class="connect" onclick="alert('Google sign-in initialized')">
+				<img src="images/icon/google.png" alt="Google"><span>Student Google Sync</span>
+			</button>
+		</div>
+	</div>
+</body>
+</html>

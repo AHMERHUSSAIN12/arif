@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Academy Programs | Anas English Academy</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<style>
+		/* Core Theme Configurations */
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+
+		body {
+			background-color: #f8fafc;
+			color: #1e293b;
+			padding: 40px 5%;
+		}
+
+		.container {
+			max-width: 1200px;
+			margin: 0 auto;
+		}
+
+		.header-area {
+			text-align: center;
+			margin-bottom: 50px;
+		}
+
+		.header-area h1 {
+			font-size: 38px;
+			font-weight: 800;
+			color: #1a2530;
+			margin-bottom: 10px;
+		}
+
+		.header-area p {
+			color: #64748b;
+			font-size: 16px;
+		}
+
+		/* Tab Control Architecture */
+		.tabs-navigation {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			justify-content: center;
+			margin-bottom: 40px;
+			border-bottom: 2px solid #e2e8f0;
+			padding-bottom: 20px;
+		}
+
+		.tab-btn {
+			padding: 12px 20px;
+			background-color: #fff;
+			border: 1px solid #cbd5e1;
+			border-radius: 30px;
+			color: #475569;
+			font-weight: 600;
+			font-size: 14px;
+			cursor: pointer;
+			transition: all 0.3s ease;
+		}
+
+		.tab-btn:hover {
+			border-color: #df2771;
+			color: #df2771;
+		}
+
+		.tab-btn.active {
+			background: linear-gradient(to right, #fa4b37, #df2771);
+			color: #fff;
+			border-color: transparent;
+			box-shadow: 0 4px 15px rgba(223, 39, 113, 0.25);
+		}
+
+		/* Content Display Blocks */
+		.program-content {
+			display: none;
+			background: #fff;
+			border-radius: 16px;
+			padding: 40px;
+			box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+			border: 1px solid #f1f5f9;
+			animation: fadeIn 0.4s ease forwards;
+		}
+
+		.program-content.active {
+			display: block;
+		}
+
+		@keyframes fadeIn {
+			from { opacity: 0; transform: translateY(10px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+
+		.program-title {
+			font-size: 28px;
+			color: #1a2530;
+			font-weight: 800;
+			margin-bottom: 15px;
+			display: flex;
+			align-items: center;
+			gap: 15px;
+		}
+
+		.badge {
+			font-size: 12px;
+			background: #fff1f2;
+			color: #df2771;
+			padding: 4px 12px;
+			border-radius: 20px;
+			font-weight: 700;
+			border: 1px solid #ffe4e6;
+		}
+
+		.program-desc {
+			font-size: 16px;
+			line-height: 1.7;
+			color: #475569;
+			margin-bottom: 30px;
+		}
+
+		.details-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+			gap: 30px;
+			margin-bottom: 35px;
+		}
+
+		.detail-card {
+			background: #f8fafc;
+			padding: 20px;
+			border-radius: 10px;
+			border-left: 4px solid #df2771;
+		}
+
+		.detail-card h3 {
+			font-size: 16px;
+			color: #1a2530;
+			margin-bottom: 10px;
+			font-weight: 700;
+		}
+
+		.detail-card ul {
+			list-style-type: none;
+		}
+
+		.detail-card ul li {
+			font-size: 14px;
+			color: #475569;
+			margin-bottom: 8px;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.detail-card ul li::before {
+			content: "✓";
+			color: #fa4b37;
+			font-weight: bold;
+		}
+
+		.cta-box {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 20px;
+			border-top: 1px solid #e2e8f0;
+			padding-top: 25px;
+		}
+
+		.meta-info {
+			display: flex;
+			gap: 20px;
+			font-size: 14px;
+			color: #64748b;
+		}
+
+		.meta-info span strong {
+			color: #1a2530;
+		}
+
+		.enroll-btn {
+			padding: 12px 28px;
+			background: linear-gradient(to right, #fa4b37, #df2771);
+			color: #fff;
+			text-decoration: none;
+			border-radius: 25px;
+			font-weight: bold;
+			font-size: 15px;
+			transition: 0.3s;
+		}
+
+		.enroll-btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 5px 15px rgba(223, 39, 113, 0.35);
+		}
+
+		.back-home {
+			display: inline-block;
+			margin-bottom: 20px;
+			color: #df2771;
+			text-decoration: none;
+			font-weight: 600;
+			font-size: 14px;
+		}
+	</style>
+</head>
+<body>
+
+	<div class="container">
+		<a href="index.html" class="back-home">← Back to Main Campus</a>
+		
+		<div class="header-area">
+			<h1>Academy Curriculum Directory</h1>
+			<p>Explore specialized language modules built for global careers and high score achievements.</p>
+		</div>
+
+		<div class="tabs-navigation">
+			<button class="tab-btn active" onclick="switchTab(event, 'ielts')">IELTS Masterclass</button>
+			<button class="tab-btn" onclick="switchTab(event, 'spoken')">Spoken English Pro</button>
+			<button class="tab-btn" onclick="switchTab(event, 'mock')">Evaluated Mock Papers</button>
+			<button class="tab-btn" onclick="switchTab(event, 'quiz')">Daily Vocabulary Quiz</button>
+			<button class="tab-btn" onclick="switchTab(event, 'grammar')">Essential Grammar Core</button>
+			<button class="tab-btn" onclick="switchTab(event, 'corporate')">Corporate Communication</button>
+			<button class="tab-btn" onclick="switchTab(event, 'writing')">Advanced Writing Skills</button>
+			<button class="tab-btn" onclick="switchTab(event, 'public')">Confidence & Public Speaking</button>
+		</div>
+
+		<div id="ielts" class="program-content active">
+			<div class="program-title">IELTS Masterclass <span class="badge">Target Band 7.5+</span></div>
+			<p class="program-desc">An elite, score-driven preparation track explicitly designed for candidates targeting high metrics in both Academic and General training profiles. We replace mechanical guessing strategies with definitive logical breakdowns.</p>
+			<div class="details-grid">
+				<div class="detail-card">
+					<h3>Core Syllabus Focus</h3>
+					<ul>
+						<li>Academic Writing structural templates</li>
+						<li>Listening complex map tracking methodologies</li>
+						<li>Skimming and scanning complex reading items</li>
+						<li>Cue-card expansion frameworks</li>
+					</ul>
+				</div>
+				<div class="detail-card">
+					<h3>Resource Kit Provided</h3>
+					<ul>
+						<li>High-scoring vocabulary manuals</li>
+						<li>Audio interactive exercises</li>
+						<li>Live speaking review criteria</li>
+					</ul>
+				</div>
+			</div>
+			<div class="cta-box">
+				<div class="meta-info">
+					<span>Duration: <strong>8 Weeks</strong></span>
+					<span>Class Format: <strong>Interactive Group / Online</strong></span>
+				</div>
+				<a href="index.html#contactus_section" class="enroll-btn">Apply For Seat</a>
+			</div>
+		</div>
+
+		<div id="spoken" class="program-content">
+			<div class="program-title">Spoken English Pro <span class="badge">Fluency Focus</span></div>
+			<p class="program-desc">Break away from translation-hesitation circles. This program provides an absolute immersion experience to transform passive theoretical understanding into active conversation.</p>
+			<div class="details-grid">
+				<div class="detail-card">
+					<h3>Core Syllabus Focus</h3>
+					<ul>
+						<li>Daily context-based conversations</li>
+						<li>Eliminating native language influence (MTI)</li>
+						<li>Everyday idiom adaptations</li>
+						<li>Real-time situational responses</li>
+					</ul>
+				</div>
+				<div class="detail-card">
+					<h3>Resource Kit Provided</h3>
+					<ul>
+						<li>Phonetic drill worksheets</li>
+						<li>Audio dialog assessment guides</li>
+						<li>Daily confidence checklist tracking</li>
+					</ul>
+				</div>
+			</div>
+			<div class="cta-box">
+				<div class="meta-info">
+					<span>Duration: <strong>12 Weeks</strong></span>
+					<span>Class Format: <strong>Immersive Interactive Rooms</strong></span>
+				</div>
+				<a href="index.html#contactus_section" class="enroll-btn">Apply For Seat</a>
+			</div>
+		</div>
+
+		<div id="mock" class="program-content">
+			<div class="program-title">Evaluated Mock Papers <span class="badge">Performance Audit</span></div>
+			<p class="program-desc">Eliminate performance uncertainty. Test your skills using highly challenging exam frameworks and receive meticulous grading summaries mapping exactly out where you fall behind.</p>
+			<div class="details-grid">
+				<div class="detail-card">
+					<h3>Core Syllabus Focus</h3>
+					<ul>
+						<li>Timed full-length test simulations</li>
+						<li>Writing criteria marking criteria breakdown</li>
+						<li>1-on-1 performance audit diagnostics</li>
+						<li>Band-score performance prediction</li>
+					</ul>
+				</div>
+				<div class="detail-card">
+					<h3>Resource Kit Provided</h3>
+					<ul>
+						<li>Customized error-log workbook</li>
+						<li>Answer key strategy sheets</li>
+						<li>High-tier writing model papers</li>
+					</ul>
+				</div>
+			</div>
+			<div class="cta-box">
+				<div class="meta-info">
+					<span>Frequency: <strong>Weekly Cycles</strong></span>
+					<span>Class Format: <strong>Exam Conditions Simulation</strong></span>
+				</div>
+				<a href="index.html#contactus_section" class="enroll-btn">Apply For Seat</a>
+			</div>
+		</div>
+
+		<div id="quiz" class="program-content">
+			<div class="program-title">Daily Vocabulary Quiz <span class="badge">Lexical Optimization</span></div>
+			<p class="program-desc">Enhance your communication depth systematically. Move past basic vocabulary options into nuanced lexical varieties ideal for professional environments and high-level tests.</p>
+			<div class="details-grid">
+				<div class="detail-card">
+					<h3>Core Syllabus Focus</h3>
+					<ul>
+						<li>Advanced contextual synonym matching</li>
+						<li>Collocations and precise phrasing</li>
+						<li>Acquiring formal academic vocabulary metrics</li>
+						<li>Tracking root-word contextual patterns</li>
+					</ul>
+				</div>
+				<div class="detail-card">
+					<h3>Resource Kit Provided</h3>
+					<ul>
+						<li>Flashcard set integrations</li>
+						<li>Weekly benchmark challenge logs</li>
+						<li>Lexical variations master sheets</li>
+					</ul>
+				</div>
+			</div>
+			<div class="cta-box">
+				<div class="meta-info">
+					<span>Access: <strong>Lifelong / Daily</strong></span>
+					<span>Class Format: <strong>Digital Portal Portal Integration</strong></span>
+				</div>
+				<a href="index.html#contactus_section" class="enroll-btn">Apply For Seat</a>
+			</div>
+		</div>
+
+		<div id="grammar" class="program-content">
+			<div class="program-title">Essential Grammar Core <span class="badge">Foundation Level</span></div>
+			<p class="program-desc">Fix persistent errors at the foundational level. Master sentence structuring mechanics completely, ensuring flawless output across both speech and writing.</p>
+			<div class="details-grid">
+				<div class="detail-card">
+					<h3>Core Syllabus Focus</h3>
+					<ul>
+						<li>Tense timelines and precise usage</li>
+						<li>Advanced passive and active structuring</li>
+						<li>Complex clauses and syntax balancing</li>
+						<li>Punctuation and run-on sentence prevention</li>
+					</ul>
+				</div>
+				<div class="detail-card">
+					<h3>Resource Kit Provided</h3>
+					<ul>
+						<li>Flawless sentence formula maps</li>
+						<li>Over 50+ target grammar work sheets</li>
+						<li>Self-correction testing modules</li>
+					</ul>
+				</div>
+			</div>
+			<div class="cta-box">
+				<div class="meta-info">
+					<span>Duration: <strong>6 Weeks</strong></span>
+					<span>Class Format: <strong>Structural Theoretical Training</strong></span>
+				</div>
+				<a href="index.html#contactus_section" class="enroll-btn">Apply For Seat</a>
+			</div>
+		</div>
+
+		<div id="corporate" class="program-content">
+			<div class="program-title">Corporate Communication <span class="badge">Professional Track</span></div>
+			<p class="program-desc">Tailored specifically for corporate leaders, executives, and modern professionals navigating cross-border negotiations, email correspondence, and business meetings.</p>
+			<div class="details-grid">
+				<div class="detail-card">
+					<h3>Core Syllabus Focus</h3>
+					<ul>
+						<li>Polite business negotiations & diplomacy</li>
+						<li>Professional email writing frameworks</li>
+						<li>Delivering convincing corporate reporting pitches</li>
+						<li>Mastering boardroom presentation flows</li>
+					</ul>
+				</div>
+				<div class="detail-card">
+					<h3>Resource Kit Provided</h3>
+					<ul>
+						<li>Professional business email layout blueprints</li>
+						<li>Key negotiation phrase manuals</li>
+						<li>Video recorded pitch critique records</li>
+					</ul>
+				</div>
+			</div>
+			<div class="cta-box">
+				<div class="meta-info">
+					<span>Duration: <strong>4 Weeks Intensive</strong></span>
+					<span>Class Format: <strong>Executive Workshop Design</strong></span>
+				</div>
+				<a href="index.html#contactus_section" class="enroll-btn">Apply For Seat</a>
+			</div>
+		</div>
+
+		<div id="writing" class="program-content">
+			<div class="program-title">Advanced Writing Skills <span class="badge">Academic Focus</span></div>
+			<p class="program-desc">Develop critical essay and reports composition clarity. Learn to arrange complex academic ideas systematically without losing argument cohesion or repeating vocabulary elements.</p>
+			<div class="details-grid">
+				<div class="detail-card">
+					<h3>Core Syllabus Focus</h3>
+					<ul>
+						<li>Cohesive logic argument flow patterns</li>
+						<li>Varying sentence links professionally</li>
+						<li>Advanced data summaries reporting metrics</li>
+						<li>Thesis statement generation modeling</li>
+					</ul>
+				</div>
+				<div class="detail-card">
+					<h3>Resource Kit Provided</h3>
+					<ul>
+						<li>Academic linking words framework manuals</li>
+						<li>Sample 9.0 band text samples</li>
+						<li>Paragraph building block blueprints</li>
+					</ul>
+				</div>
+			</div>
+			<div class="cta-box">
+				<div class="meta-info">
+					<span>Duration: <strong>6 Weeks</strong></span>
+					<span>Class Format: <strong>Intensive Evaluation Feedback Labs</strong></span>
+				</div>
+				<a href="index.html#contactus_section" class="enroll-btn">Apply For Seat</a>
+			</div>
+		</div>
+
+		<div id="public" class="program-content">
+			<div class="program-title">Confidence & Public Speaking <span class="badge">Stage Presence</span></div>
+			<p class="program-desc">Conquer stage fright once and for all. This practical, performance-based module helps you manage crowd pressure and deliver highly engaging, articulate presentations with ease.</p>
+			<div class="details-grid">
+				<div class="detail-card">
+					<h3>Core Syllabus Focus</h3>
+					<ul>
+						<li>Voice volume control and accent modification</li>
+						<li>Body posture and audience eye-contact drills</li>
+						<li>Impromptu speech presentation strategies</li>
+						<li>Audience engagement techniques</li>
+					</ul>
+				</div>
+				<div class="detail-card">
+					<h3>Resource Kit Provided</h3>
+					<ul>
+						<li>Speech pacing audio guides</li>
+						<li>Anxiety management checklists</li>
+						<li>Video feedback logs and analyses</li>
+					</ul>
+				</div>
+			</div>
+			<div class="cta-box">
+				<div class="meta-info">
+					<span>Duration: <strong>4 Weeks Block</strong></span>
+					<span>Class Format: <strong>Live Presentation Challenges</strong></span>
+				</div>
+				<a href="index.html#contactus_section" class="enroll-btn">Apply For Seat</a>
+			</div>
+		</div>
+
+	</div>
+
+	<script>
+		function switchTab(evt, programId) {
+			var i, contentBlocks, tabButtons;
+
+			// Hide all program content blocks
+			contentBlocks = document.getElementsByClassName("program-content");
+			for (i = 0; i < contentBlocks.length; i++) {
+				contentBlocks[i].classList.remove("active");
+			}
+
+			// Deactivate active states from all buttons
+			tabButtons = document.getElementsByClassName("tab-btn");
+			for (i = 0; i < tabButtons.length; i++) {
+				tabButtons[i].classList.remove("active");
+			}
+
+			// Display targeted content block and mark matching control button active
+			document.getElementById(programId).classList.add("active");
+			evt.currentTarget.classList.add("active");
+		}
+	</script>
+</body>
+</html>
